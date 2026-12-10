@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Dashboard demonstrativo de vendas com filtros, indicadores, receita por produto e exportação CSV."><title>Sales Insights · Painel de vendas</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f5f6fa;color:#20283d;font-synthesis:none}*{box-sizing:border-box}body{margin:0}a{color:inherit}button,input,select{font:inherit}header{background:#131d32;color:#fff}header>div,main,footer{max-width:1200px;margin:auto;padding:25px 32px}header>div{display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:700;letter-spacing:-.5px}.brand b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;margin-right:9px;background:#c9d4ff;color:#263455}.tag{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;background:#ffffff12;color:#cbd4e6;padding:8px 12px;border:1px solid #3b455b;border-radius:20px}.heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:22px 0 28px}.eyebrow{font-size:10px;letter-spacing:2px;color:#6474a6;font-weight:700}h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.5px;margin:10px 0;font-weight:650}.muted{color:#727b90;font-size:13px;line-height:1.7;margin:0}button{border:1px solid #d7dce8;border-radius:9px;padding:11px 16px;background:#fff;color:#35456c;font-weight:600;cursor:pointer}.filters{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:18px;background:#fff;border:1px solid #e2e5ed;border-radius:14px;padding:20px;margin-bottom:24px}label{display:grid;gap:8px;font-size:11px;color:#5e6982;font-weight:650}select,input{border:1px solid #dce1eb;background:#fafbfe;border-radius:7px;padding:11px 12px;color:#2c354e;min-width:0;width:100%}select:focus,input:focus{outline:3px solid #d5dcff;border-color:#8799d4}button:focus-visible,a:focus-visible{outline:3px solid #8799d4;outline-offset:3px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.metric{background:#fff;border:1px solid #e1e5ef;border-radius:14px;padding:22px;min-width:0}.metric:first-child{background:#23365c;color:#fff;border:0}.metric .label{font-size:11px;color:#707e94}.metric:first-child .label{color:#cedaf3}.metric strong{display:block;font-size:clamp(22px,2.5vw,30px);font-weight:650;letter-spacing:-1px;margin:15px 0;overflow-wrap:anywhere}.metric small{font-size:10px;color:#77849c}.metric:first-child small{color:#b8c9ec}.panels{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}.panel{background:#fff;border:1px solid #e2e5ee;border-radius:14px;padding:24px}h2{font-size:15px;margin:0 0 6px}h3{font-size:13px;font-weight:650}.bars{margin-top:26px;display:grid;gap:21px}.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-bottom:9px}.track{height:9px;background:#f0f2f8;border-radius:9px;overflow:hidden}.fill{height:100%;background:#8398d2;border-radius:9px}.channel{display:flex;justify-content:space-between;padding:19px 0;border-bottom:1px solid #edf0f5;font-size:12px}.channel strong{font-weight:600}.table-panel{margin-top:22px}.table-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:12px}th{padding:12px 14px;background:#f7f8fc;color:#6d7a94;font-size:10px;font-weight:600}td{padding:16px 14px;border-bottom:1px solid #eef0f6}.numeric{text-align:right;font-variant-numeric:tabular-nums}.positive{color:#2d7662}.empty{text-align:center;padding:30px;color:#68748a}footer{display:flex;justify-content:space-between;gap:20px;color:#788197;font-size:11px;line-height:1.7}@media(max-width:850px){.metrics{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}.heading{align-items:start}.filters{grid-template-columns:1fr 1fr}.filters label:last-child{grid-column:1/-1}}@media(max-width:520px){header>div,main,footer{padding:20px}.heading{display:block}.heading button{margin-top:20px}.tag{font-size:8px}.brand{font-size:17px}.metrics{gap:10px}.metric{padding:17px}.filters{grid-template-columns:1fr}.filters label:last-child{grid-column:auto}.panel{padding:18px}footer{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div><span class="brand"><b>▥</b>Sales Insights</span><span class="tag">Dados demonstrativos</span></div></header>
+<main>
+<section class="heading"><div><span class="eyebrow">VISÃO DO NEGÓCIO</span><h1>Uma visão clara das vendas.</h1><p class="muted">Explore os resultados por período, canal e produto. Todos os dados são fictícios.</p></div><button id="exportar" type="button">↓ Exportar CSV</button></section>
+<form class="filters" id="filtros"><label for="mes">PERÍODO<select id="mes"><option value="">Todos os meses</option><option value="2026-10">Outubro de 2026</option><option value="2026-11">Novembro de 2026</option><option value="2026-12" selected>Dezembro de 2026</option></select></label><label for="canal">CANAL<select id="canal"><option value="">Todos os canais</option><option>Online</option><option>Indicação</option><option>Presencial</option></select></label><label for="busca">PRODUTO<input id="busca" type="search" placeholder="Busque por iPhone, iPad, AirPods…"></label></form>
+<div id="resumo" aria-live="polite" aria-atomic="true"><section class="metrics" aria-label="Indicadores de vendas"><article class="metric"><span class="label">Receita de vendas</span><strong id="receita">—</strong><small>Valor dos produtos vendidos</small></article><article class="metric"><span class="label">Lucro bruto</span><strong id="lucro">—</strong><small>Receita menos custo dos produtos</small></article><article class="metric"><span class="label">Margem bruta</span><strong id="margem">—</strong><small>Lucro bruto dividido pela receita</small></article><article class="metric"><span class="label">Unidades vendidas</span><strong id="unidades">—</strong><small id="pedidos">—</small></article></section></div>
+<section class="panels"><article class="panel"><h2>Receita por produto</h2><p class="muted">Participação de cada modelo no período selecionado.</p><div class="bars" id="produtos"></div></article><article class="panel"><h2>Vendas por canal</h2><p class="muted">Receita distribuída por origem da venda.</p><div id="canais"></div></article></section>
+<section class="panel table-panel"><div class="table-heading"><h2>Detalhamento das vendas</h2><span class="muted" id="contagem"></span></div><div class="table-wrap"><table><thead><tr><th scope="col">DATA</th><th scope="col">PRODUTO</th><th scope="col">CANAL</th><th scope="col" class="numeric">QTD.</th><th scope="col" class="numeric">RECEITA</th><th scope="col" class="numeric">LUCRO BRUTO</th></tr></thead><tbody id="linhas"></tbody></table></div></section>
+</main><footer><span>Portfólio de Vini · Lucro bruto não inclui taxas, tributos e despesas.</span><a href="https://github.com/Vinidev202/laboratorio-dev/tree/main/painel-vendas">Código e documentação ↗</a></footer>
+<script>
+"use strict";
+const VENDAS = [
+  {data:'2026-10-05',produto:'iPhone 13',canal:'Online',qtd:1,preco:259000,custo:220000},
+  {data:'2026-10-12',produto:'iPhone 14',canal:'Indicação',qtd:1,preco:329000,custo:285000},
+  {data:'2026-10-22',produto:'AirPods 2',canal:'Online',qtd:2,preco:99000,custo:75000},
+  {data:'2026-11-04',produto:'iPhone 15',canal:'Presencial',qtd:1,preco:389000,custo:340000},
+  {data:'2026-11-16',produto:'iPhone 13',canal:'Online',qtd:1,preco:249000,custo:210000},
+  {data:'2026-11-26',produto:'iPad 11',canal:'Indicação',qtd:1,preco:279000,custo:240000},
+  {data:'2026-12-01',produto:'iPhone 15',canal:'Online',qtd:2,preco:379000,custo:330000},
+  {data:'2026-12-03',produto:'iPhone 14',canal:'Presencial',qtd:1,preco:319000,custo:275000},
+  {data:'2026-12-05',produto:'AirPods 2',canal:'Indicação',qtd:1,preco:99000,custo:75000},
+  {data:'2026-12-06',produto:'iPad 11',canal:'Online',qtd:1,preco:269000,custo:230000}
+];
+function normalizar(text) {return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function filtrar(rows,{mes='',canal='',busca=''}={}) {
+  return rows.filter(v => (!mes || v.data.startsWith(mes)) && (!canal || v.canal===canal) && normalizar(v.produto).includes(normalizar(busca)));
+}
+function resumir(rows) {
+  const receita = rows.reduce((s,v)=>s+v.preco*v.qtd,0), custo=rows.reduce((s,v)=>s+v.custo*v.qtd,0);
+  return {receita,lucro:receita-custo,margem:receita ? (receita-custo)/receita*100 : 0,unidades:rows.reduce((s,v)=>s+v.qtd,0),pedidos:rows.length};
+}
+function agrupar(rows,key) {
+  const groups = new Map();
+  rows.forEach(v => groups.set(v[key],(groups.get(v[key])||0)+v.preco*v.qtd));
+  return [...groups].sort((a,b)=>b[1]-a[1]);
+}
+function gerarCSV(rows) {
+  const safe = value => {let s=String(value);if (/^[\s]*[=+@-]/.test(s)) s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+  const data = [['data','produto','canal','quantidade','receita_brl','lucro_bruto_brl'],...rows.map(v=>[v.data,v.produto,v.canal,v.qtd,(v.preco*v.qtd/100).toFixed(2),((v.preco-v.custo)*v.qtd/100).toFixed(2)])];
+  return '\uFEFF'+data.map(row=>row.map(safe).join(';')).join('\r\n');
+}
+function iniciar() {
+  const el=id=>document.getElementById(id),money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v/100);
+  const make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
+  const selected=()=>filtrar(VENDAS,{mes:el('mes').value,canal:el('canal').value,busca:el('busca').value});
+  function render() {
+    const rows=selected(),r=resumir(rows);
+    el('receita').textContent=money(r.receita);el('lucro').textContent=money(r.lucro);
+    el('margem').textContent=r.margem.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+    el('unidades').textContent=r.unidades;el('pedidos').textContent=r.pedidos+' registros de venda';el('contagem').textContent=r.pedidos+' registros';
+    const produtos=el('produtos');produtos.replaceChildren();
+    for(const [name,value] of agrupar(rows,'produto')) {
+      const item=make('div',''),label=make('div','','bar-label'),track=make('div','','track'),fill=make('div','','fill');
+      label.append(make('span',name),make('strong',money(value)));fill.style.width=(r.receita?value/r.receita*100:0)+'%';
+      track.append(fill);item.append(label,track);produtos.append(item);
+    }
+    const canais=el('canais');canais.replaceChildren();
+    for(const [name,value] of agrupar(rows,'canal')) {const item=make('div','','channel');item.append(make('span',name),make('strong',money(value)));canais.append(item);}
+    const tbody=el('linhas');tbody.replaceChildren();
+    for(const v of [...rows].sort((a,b)=>b.data.localeCompare(a.data))) {
+      const tr=make('tr','');[v.data.split('-').reverse().join('/'),v.produto,v.canal,v.qtd,money(v.qtd*v.preco),money(v.qtd*(v.preco-v.custo))].forEach((value,i)=>tr.append(make('td',value,i>2?'numeric':'')));tbody.append(tr);
+    }
+    if(!rows.length){produtos.append(make('p','Nenhuma venda para os filtros selecionados.','empty'));canais.append(make('p','Sem dados neste recorte.','empty'));const tr=make('tr',''),td=make('td','Nenhum registro encontrado.','empty');td.colSpan=6;tr.append(td);tbody.append(tr);}
+  }
+  el('filtros').addEventListener('submit',event=>event.preventDefault());el('filtros').addEventListener('input',render);el('filtros').addEventListener('change',render);
+  el('exportar').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([gerarCSV(selected())],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='vendas-'+(el('mes').value||'todos')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  render();
+}
+if(typeof document!=='undefined') iniciar();
+</script></body></html>
