@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simulador demonstrativo de upgrade: compare troca, entrada e parcelamento com valores transparentes.">
+<meta name="color-scheme" content="light"><title>Upgrade Lab · Simulador de troca</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:#172a2b;background:#f3f5f1;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}a{color:inherit}header,main,footer{max-width:1120px;margin:auto;padding:28px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce3dc}.brand{font-weight:750;letter-spacing:-.6px;font-size:20px}.brand b{display:inline-grid;place-items:center;background:#183e36;color:#d4f6c8;border-radius:11px;width:34px;height:34px;margin-right:9px}.badge,.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:650;text-transform:uppercase}.badge{border:1px solid #cbd7cc;border-radius:20px;padding:8px 12px;color:#526956}.hero{padding:40px 0 32px;max-width:680px}.eyebrow{color:#5e7868}h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-2.3px;font-weight:650;margin:18px 0}p{line-height:1.7;color:#60706a}.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}.card{background:#fff;border:1px solid #e0e6df;border-radius:22px;padding:28px}h2{font-size:18px;margin:0 0 6px;font-weight:650}.sub{font-size:13px;margin:0 0 25px}form{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{font-size:13px;font-weight:600;display:grid;gap:8px}label.wide{grid-column:1/-1}input,select{background:#f7f9f5;border:1px solid #dce3da;border-radius:10px;padding:13px 14px;width:100%;color:#172a2b}input:focus,select:focus{outline:3px solid #cce8c5;border-color:#387b55}small{font-size:11px;color:#65736b;font-weight:400}button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;font-weight:650}.primary{background:#1c4b3e;color:#fff}.secondary{background:#edf2e9;color:#2e5947}.result{background:#193e35;color:#f5faef;display:flex;flex-direction:column;justify-content:space-between;border:0}.result .eyebrow{color:#c0d9bc}.result p{color:#bdd0c4}.amount{font-size:clamp(36px,5vw,54px);letter-spacing:-2px;line-height:1.2;font-weight:650;margin:16px 0 8px;overflow-wrap:anywhere}.installment{font-size:17px;line-height:1.6;color:#d7e9d0;margin-bottom:28px}.breakdown{border-top:1px solid #416456;margin:0;padding-top:14px}.breakdown div{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:11px 0}.breakdown dt{color:#c1d3c7}.breakdown dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.note{font-size:12px;background:#ffffff0a;border-radius:12px;padding:16px;margin:14px 0 0}.error{color:#9a3527;background:#fff0eb;padding:12px;border-radius:9px;grid-column:1/-1;font-size:13px}.error:empty{display:none}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:28px 2px}.steps span{color:#406750;font-size:12px;font-weight:700}.steps h3{font-size:14px;margin:8px 0}.steps p{font-size:12px;margin:0}footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #dce3dc;font-size:12px;color:#66796b}a:focus-visible,button:focus-visible{outline:3px solid #85ae6f;outline-offset:4px}[hidden]{display:none!important}@media(max-width:740px){header,main,footer{padding:22px}.layout{grid-template-columns:1fr}.hero{padding-top:28px}.card{padding:23px}.steps{gap:16px}.badge{font-size:9px}footer{flex-wrap:wrap}}@media(max-width:420px){form{grid-template-columns:1fr}label.wide{grid-column:auto}.steps{grid-template-columns:1fr}h1{letter-spacing:-1.4px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>↗</b>Upgrade Lab</div><span class="badge">Projeto demonstrativo</span></header>
+<main>
+<section class="hero"><div class="eyebrow">Planeje sua próxima troca</div><h1>Seu próximo upgrade,<br>com os números claros.</h1><p>Compare o valor do aparelho, a troca e a entrada. Veja como cada escolha muda o saldo e as parcelas.</p></section>
+<div class="layout">
+<section class="card"><h2>Monte sua simulação</h2><p class="sub">Valores em reais. O exemplo é fictício e pode ser editado.</p>
+<form id="form">
+<label class="wide" for="preco">Preço do novo aparelho<input id="preco" name="preco" type="number" min="0" max="1000000" step="0.01" value="4200" required></label>
+<label for="troca">Valor do usado<input id="troca" name="troca" type="number" min="0" max="1000000" step="0.01" value="1800" required></label>
+<label for="entrada">Entrada adicional<input id="entrada" name="entrada" type="number" min="0" max="1000000" step="0.01" value="600" required></label>
+<label for="parcelas">Número de parcelas<select id="parcelas" name="parcelas"><option value="1">À vista</option><option value="3">3 vezes</option><option value="6">6 vezes</option><option value="10" selected>10 vezes</option><option value="12">12 vezes</option><option value="18">18 vezes</option></select></label>
+<label for="taxa">Acréscimo total (%)<input id="taxa" name="taxa" type="number" min="0" max="100" step="0.01" value="0" required><small>Aplicado uma vez sobre o saldo.</small></label>
+<div id="erro" class="error" role="alert"></div>
+<button class="primary" type="submit">Calcular upgrade ↗</button><button class="secondary" type="reset">Restaurar exemplo</button>
+</form></section>
+<section class="card result" aria-label="Resultado da simulação" aria-live="polite" aria-atomic="true">
+<div><div class="eyebrow">Saldo a pagar com acréscimo</div><div class="amount" id="total">—</div><div class="installment" id="mensal">Preencha os valores para simular.</div></div>
+<dl class="breakdown"><div><dt>Preço do aparelho</dt><dd id="valor-preco">—</dd></div><div><dt>Crédito pelo usado</dt><dd id="valor-troca">—</dd></div><div><dt>Entrada adicional</dt><dd id="valor-entrada">—</dd></div><div><dt>Saldo antes do acréscimo</dt><dd id="saldo">—</dd></div><div><dt>Acréscimo aplicado</dt><dd id="acrescimo">—</dd></div><div><dt>Desembolso em dinheiro*</dt><dd id="desembolso">—</dd></div></dl>
+<p class="note">*Entrada + saldo com acréscimo. O aparelho usado é considerado separadamente. Esta simulação não representa uma oferta; os valores e a avaliação dependem do vendedor.</p>
+</section></div>
+<section class="steps" aria-label="Como funciona"><article><span>01 / TROCA</span><h3>Informe a avaliação</h3><p>O valor do usado é preenchido por você, após a avaliação do aparelho.</p></article><article><span>02 / ENTRADA</span><h3>Ajuste a diferença</h3><p>Uma entrada adicional reduz o saldo usado no cálculo das parcelas.</p></article><article><span>03 / COMPARAÇÃO</span><h3>Confira o total</h3><p>O acréscimo é total, não uma taxa mensal. Centavos são ajustados na última parcela.</p></article></section>
+</main>
+<footer><span>Vini · Portfólio de estudos</span><a href="https://github.com/Vinidev202/laboratorio-dev/tree/main/simulador-upgrade">Ver código e documentação ↗</a></footer>
+<script>
+"use strict";
+function emCentavos(value) {
+  const text = String(value).trim().replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) throw new Error('Preencha valores positivos com até duas casas decimais.');
+  const [whole, fraction = ''] = text.split('.');
+  const result = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+  if (!Number.isSafeInteger(result) || result > 100000000) throw new Error('Use valores de até R$ 1.000.000,00.');
+  return result;
+}
+function simular({preco, troca, entrada, taxa, parcelas}) {
+  const p = emCentavos(preco), t = emCentavos(troca), e = emCentavos(entrada);
+  const taxaPontos = emCentavos(taxa), n = Number(parcelas);
+  if (taxaPontos > 10000) throw new Error('O acréscimo total deve estar entre 0% e 100%.');
+  if (!Number.isInteger(n) || n < 1 || n > 18) throw new Error('Escolha de 1 a 18 parcelas.');
+  if (t + e > p) throw new Error('A troca e a entrada não podem superar o preço do aparelho.');
+  const saldo = p - t - e, acrescimo = Math.round(saldo * taxaPontos / 10000);
+  const total = saldo + acrescimo, parcela = Math.floor(total / n);
+  return {preco:p, troca:t, entrada:e, saldo, acrescimo, total, parcela,
+    ultima: total - parcela * (n - 1), parcelas:n, desembolso:e + total};
+}
+function iniciar() {
+  const form = document.getElementById('form');
+  const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n/100);
+  const set = (id, value) => {document.getElementById(id).textContent = value;};
+  const render = () => {
+    try {
+      const r = simular(Object.fromEntries(new FormData(form)));
+      set('erro', '');
+      for (const key of ['total','saldo','acrescimo','desembolso']) set(key, money(r[key]));
+      for (const key of ['preco','troca','entrada']) set('valor-'+key, money(r[key]));
+      const label = r.total === 0 ? 'Saldo quitado com a troca e a entrada.' : r.parcelas === 1 ? money(r.total)+' à vista' : r.ultima === r.parcela ? r.parcelas+' parcelas de '+money(r.parcela) : (r.parcelas-1)+' parcelas de '+money(r.parcela)+' + última de '+money(r.ultima);
+      set('mensal', label);
+    } catch (error) {
+      set('erro', error.message); set('mensal', 'Revise os campos para ver o resultado.');
+      for (const id of ['total','saldo','acrescimo','desembolso','valor-preco','valor-troca','valor-entrada']) set(id, '—');
+    }
+  };
+  form.addEventListener('submit', event => {event.preventDefault();render();});
+  form.addEventListener('input', render); form.addEventListener('change', render);
+  form.addEventListener('reset', () => setTimeout(render, 0)); render();
+}
+if (typeof document !== 'undefined') iniciar();
+</script>
+</body></html>
