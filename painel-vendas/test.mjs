@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const context=vm.createContext({});
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+'\nthis.dados=VENDAS;',context);
+const december=context.filtrar(context.dados,{mes:'2026-12'});
+const result=context.resumir(december);
+assert.equal(result.receita,1445000);assert.equal(result.lucro,205000);assert.equal(result.unidades,5);assert.equal(result.pedidos,4);
+assert.equal(context.resumir(context.dados).receita,3148000);
+assert.equal(context.filtrar(context.dados,{mes:'2026-12',canal:'Online',busca:' IPHONE '}).length,1);
+assert.equal(context.filtrar(context.dados,{busca:'inexistente'}).length,0);
+assert.equal(context.resumir([]).margem,0);
+assert.equal(context.agrupar(december,'produto')[0][0],'iPhone 15');
+const csv=context.gerarCSV([{...context.dados[0],produto:'=HYPERLINK("teste")'}]);
+assert.ok(csv.includes("'=HYPERLINK"));assert.ok(csv.includes('""teste""'));assert.equal(csv.split('\r\n').length,2);
+console.log('Painel: agregação, filtros combinados, vazio, agrupamento e CSV passaram.');
